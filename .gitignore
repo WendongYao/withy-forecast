@@ -1,0 +1,21 @@
+# data and outputs are not distributed
+*.xlsx
+*.parquet
+*.nc
+*.grib
+*.grib2
+*.idx
+*.sqlite
+*.db
+*.log
+processed/
+data/
+paper_v2/data/
+paper_v2/results/
+paper_v2/runs/*
+!paper_v2/runs/*_selected*.json
+paper_v2/manuscript/*
+!paper_v2/manuscript/tools/
+__pycache__/
+.idea/
+.vscode/
