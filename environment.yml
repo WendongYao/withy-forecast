@@ -1,0 +1,21 @@
+# Environment used for the paper_v2 experiments (Windows 11 laptop, i9-13900HX + RTX 4060; also tested on Linux)
+name: wbforecast
+channels: [conda-forge, pytorch, nvidia]
+dependencies:
+  - python=3.11
+  - numpy=1.26.*
+  - pandas=2.2.*
+  - pyarrow=17.0.*
+  - scikit-learn=1.3.*
+  - scipy=1.11.*
+  - lightgbm=4.5.0
+  - optuna=5.1.*
+  - matplotlib=3.8.*
+  - statsmodels
+  - xarray
+  - netcdf4
+  - tabulate
+  - requests
+  - pytorch=2.1.1        # CUDA 12.1 build for the deep-learning baselines (run_dl.py)
+  - pip
+# GEFS decoding (gefs_fetch.py) needs ecCodes; on Windows run it under WSL/Linux:  pip install eccodes requests pandas numpy
