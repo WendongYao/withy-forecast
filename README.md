@@ -11,7 +11,6 @@ environment.yml                  conda environment used for all experiments
 paper_v2/reproduce.py            one-command driver; runs every stage in order (resumable)
 paper_v2/scripts/                experiment, evaluation and figure scripts
 paper_v2/runs/*_selected*.json   hyper-parameters selected on 2021 data only (LightGBM, LSTM, TiDE-MLP)
-paper_v2/manuscript/tools/       table generator and Fig. 1 (Visio) generator
 ```
 
 ## Setup
