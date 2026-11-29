@@ -2,7 +2,26 @@
 
 Code for the study of 1–120 h forecasts of volumetric water content (VWC) and matric suction at the Withy Beds railway embankment (Surrey, UK). The workflow separates the skill that comes from model structure from the skill that comes from future meteorological information, using a six-level forcing ladder (F0–F3) and a rolling-origin evaluation with a 120 h embargo.
 
-> **Data.** This repository contains code only. The site monitoring data are not yet released and are not included. ERA5-Land and GEFSv12 inputs are public and can be downloaded with the scripts below.
+> **Data.** The site monitoring data are not yet released and are not included. A synthetic demo dataset can be generated locally (see the quick start) so that the audit gate and the core pipeline run without them. ERA5-Land and GEFSv12 inputs are public and can be downloaded with the scripts below.
+
+## Quick start with synthetic demo data (no data request needed)
+
+```
+conda env create -f environment.yml && conda activate wbforecast
+python paper_v2/demo/run_demo.py            # ~3 min on 2 cores
+python paper_v2/demo/run_demo.py --full     # all core stages at 24/72/120 h with the paper's figures, ~15 min
+```
+
+`paper_v2/demo/make_demo_data.py` writes a seeded, fully synthetic dataset in exactly the formats the pipeline reads: the raw gauge table (local clock, hour-start labels), `dataset_v5.parquet` for five sensors on the paper's hourly UTC grid, and a GEFS issue-time matrix. Weather comes from a stochastic generator, the sensors are bucket models with van Genuchten retention curves, and "ERA5-Land" and "GEFSv12" are noisy copies of the synthetic weather. No site data were used to make it.
+
+The demo then runs:
+
+1. `audit_gate.py`: all leakage checks (A1–A6) must pass, including the raw-data truncation test of the real-time rain series;
+2. `demo/audit_negative_control.py`: injects a centred-window feature that looks 12 h ahead and confirms that check A1 catches it;
+3. the strict protocol against a random split, and the forcing ladder (F0, F2b, F3; with `--full` also F1, F2, protocols L2/L3 and the rain-error degradation runs);
+4. a summary table in `paper_v2/results/demo_summary.md` (with `--full`, also the paper's evaluation scripts and figures).
+
+On the synthetic data you should see the same qualitative behaviour reported in the paper: R² stays high for every protocol while the random split inflates skill against persistence, and skill rises from F0 to F2b to F3. The numbers describe the synthetic system only and are not the paper's results. The demo writes to `paper_v2/data`, `paper_v2/runs` and `paper_v2/results`, so use a separate clone if you also hold the real data.
 
 ## Layout
 
@@ -11,6 +30,8 @@ environment.yml                  conda environment used for all experiments
 paper_v2/reproduce.py            one-command driver; runs every stage in order (resumable)
 paper_v2/scripts/                experiment, evaluation and figure scripts
 paper_v2/runs/*_selected*.json   hyper-parameters selected on 2021 data only (LightGBM, LSTM, TiDE-MLP)
+paper_v2/manuscript/tools/       table generator and Fig. 1 (Visio) generator
+paper_v2/demo/                   synthetic demo data generator, demo driver, audit negative control
 ```
 
 ## Setup
